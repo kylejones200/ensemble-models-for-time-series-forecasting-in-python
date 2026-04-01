@@ -113,7 +113,7 @@ def forecast_arima(model, steps: int, last_value: float) -> np.ndarray:
     return np.cumsum(forecast_diff) + last_value
 
 def plot_time_series(series: pd.Series, output_path: Path, title: str = "Time Series"):
- """Plot time series """
+    """Plot time series """
     fig, ax = plt.subplots(figsize=(10, 6))
     
     ax.plot(series.index, series.values, color="#4A90A4", linewidth=1.2)
@@ -146,7 +146,7 @@ def plot_predictions(actual: pd.Series, predicted: np.ndarray, output_path: Path
     plt.close()
 
 def plot_residuals(residuals: np.ndarray, output_path: Path, title: str):
- """Plot residuals """
+    """Plot residuals """
     fig, ax = plt.subplots(figsize=(10, 6))
     
     ax.plot(residuals, color="#8B6F9E", linewidth=1.2)

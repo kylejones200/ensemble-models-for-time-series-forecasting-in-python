@@ -134,10 +134,10 @@ plt.tight_layout()
 plt.savefig('ensemble_synthetic_comparison.png', dpi=300, bbox_inches='tight')
 plt.show()
 
-Best ARIMA model: ARIMA(2, 0, 0)
-Classification Accuracy (Random Forest): 0.65
-Regression Mean Absolute Error (Random Forest): 0.87
-Regression Mean Absolute Error (ARIMA): 2.67
+# Best ARIMA model: ARIMA(2, 0, 0)
+# Classification Accuracy (Random Forest): 0.65
+# Regression Mean Absolute Error (Random Forest): 0.87
+# Regression Mean Absolute Error (ARIMA): 2.67
 
 
 
@@ -257,8 +257,8 @@ plt.tight_layout()
 plt.savefig('ensemble_ercot_forecast.png', dpi=300, bbox_inches='tight')
 plt.show()
 
-Classification Accuracy (Random Forest): 0.84
-Regression Mean Absolute Error (Random Forest): 4.04
+# Classification Accuracy (Random Forest): 0.84
+# Regression Mean Absolute Error (Random Forest): 4.04
 
-Regression Mean Absolute Error (Random Forest): 4.04
-Regression Mean Absolute Error (ARIMA): 14.27
+# Regression Mean Absolute Error (Random Forest): 4.04
+# Regression Mean Absolute Error (ARIMA): 14.27
