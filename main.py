@@ -58,13 +58,13 @@ def main():
                     "Original Time Series")
     
     if config['analysis']['run_classification']:
-                clf = fit_classifier(X_train, y_class_train, config['model']['random_state'])
+        clf = fit_classifier(X_train, y_class_train, config['model']['random_state'])
         y_class_pred = clf.predict(X_test)
         accuracy = accuracy_score(y_class_test, y_class_pred)
         logging.info(f"Classification Accuracy: {accuracy:.2%}")
     
     if config['analysis']['run_regression']:
-                X_train_reg = add_direction_feature(X_train, clf)
+        X_train_reg = add_direction_feature(X_train, clf)
         X_test_reg = add_direction_feature(X_test, clf)
         
         reg = fit_regressor(X_train_reg, y_reg_train, config['model']['random_state'])
@@ -80,7 +80,7 @@ def main():
                       "Random Forest Residuals")
     
     if config['analysis']['run_arima']:
-                y_reg_train_series = y_reg_train.diff().dropna()
+        y_reg_train_series = y_reg_train.diff().dropna()
         stationarity = test_stationarity(y_reg_train_series)
         logging.info(f"ADF Statistic: {stationarity['adf_statistic']:.4f}")
         logging.info(f"p-value: {stationarity['p_value']:.4f}")
