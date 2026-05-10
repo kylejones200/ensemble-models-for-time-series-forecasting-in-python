@@ -112,49 +112,52 @@ def forecast_arima(model, steps: int, last_value: float) -> np.ndarray:
     forecast_diff = forecast.predicted_mean
     return np.cumsum(forecast_diff) + last_value
 
-def plot_time_series(series: pd.Series, output_path: Path, title: str = "Time Series"):
+def plot_time_series(series: pd.Series, output_path: Path, title: str = "Time Series", plot: bool = False):
     """Plot time series """
-    fig, ax = plt.subplots(figsize=(10, 6))
+    if plot:
+        fig, ax = plt.subplots(figsize=(10, 6))
     
-    ax.plot(series.index, series.values, color="#4A90A4", linewidth=1.2)
-    ax.set_xlabel("Time")
-    ax.set_ylabel("Value")
+        ax.plot(series.index, series.values, color="#4A90A4", linewidth=1.2)
+        ax.set_xlabel("Time")
+        ax.set_ylabel("Value")
     
-    plt.savefig(output_path, dpi=100, bbox_inches="tight")
-    plt.close()
+        plt.savefig(output_path, dpi=100, bbox_inches="tight")
+        plt.close()
 
 def plot_predictions(actual: pd.Series, predicted: np.ndarray, output_path: Path,
                     title: str, metrics: Dict[str, float] = None):
     """Plot predictions vs actual """
-    fig, ax = plt.subplots(figsize=(10, 6))
+                    if plot:
+        fig, ax = plt.subplots(figsize=(10, 6))
     
-    ax.plot(actual.values, label="Actual", color="#4A90A4", linewidth=1.2)
-    ax.plot(predicted, label="Predicted", color="#D4A574", linewidth=1.2)
+        ax.plot(actual.values, label="Actual", color="#4A90A4", linewidth=1.2)
+        ax.plot(predicted, label="Predicted", color="#D4A574", linewidth=1.2)
     
-    title_text = title
-    if metrics:
-        if 'mae' in metrics:
-            title_text += f": MAE = {metrics['mae']:.2f}"
-        if 'accuracy' in metrics:
-            title_text += f", Accuracy = {metrics['accuracy']:.2%}"
+        title_text = title
+        if metrics:
+            if 'mae' in metrics:
+                title_text += f": MAE = {metrics['mae']:.2f}"
+            if 'accuracy' in metrics:
+                title_text += f", Accuracy = {metrics['accuracy']:.2%}"
     
-    ax.set_xlabel("Time")
-    ax.set_ylabel("Value")
-    ax.legend(loc='best')
+        ax.set_xlabel("Time")
+        ax.set_ylabel("Value")
+        ax.legend(loc='best')
     
-    plt.savefig(output_path, dpi=100, bbox_inches="tight")
-    plt.close()
+        plt.savefig(output_path, dpi=100, bbox_inches="tight")
+        plt.close()
 
-def plot_residuals(residuals: np.ndarray, output_path: Path, title: str):
+def plot_residuals(residuals: np.ndarray, output_path: Path, title: str, plot: bool = False):
     """Plot residuals """
-    fig, ax = plt.subplots(figsize=(10, 6))
+    if plot:
+        fig, ax = plt.subplots(figsize=(10, 6))
     
-    ax.plot(residuals, color="#8B6F9E", linewidth=1.2)
-    ax.axhline(0, color='#D4A574', linestyle='--', linewidth=1)
+        ax.plot(residuals, color="#8B6F9E", linewidth=1.2)
+        ax.axhline(0, color='#D4A574', linestyle='--', linewidth=1)
     
-    ax.set_xlabel("Time")
-    ax.set_ylabel("Residual")
+        ax.set_xlabel("Time")
+        ax.set_ylabel("Residual")
     
-    plt.savefig(output_path, dpi=100, bbox_inches="tight")
-    plt.close()
+        plt.savefig(output_path, dpi=100, bbox_inches="tight")
+        plt.close()
 
