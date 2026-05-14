@@ -95,7 +95,7 @@ def find_best_arima(series: pd.Series, max_order: int = 3) -> Optional[Dict[str,
                 best_aic = results.aic
                 best_model = results
                 best_pdq = param
-        except:
+        except Exception:
             continue
     
     if best_model:

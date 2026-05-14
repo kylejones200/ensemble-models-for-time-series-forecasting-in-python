@@ -106,7 +106,7 @@ for param in pdq:
             best_aic = results_arima.aic
             best_model = results_arima
             best_pdq = param
-    except:
+    except Exception:
         continue
 
 if best_model:

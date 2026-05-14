@@ -100,7 +100,7 @@ for param in pdq:
         if results.aic < best_aic:
             best_aic = results.aic
             best_model = results
-    except:
+    except Exception:
         continue
 
 if best_model:
@@ -223,7 +223,7 @@ for param in pdq:
         if results.aic < best_aic:
             best_aic = results.aic
             best_model = results
-    except:
+    except Exception:
         continue
 
 if best_model:
