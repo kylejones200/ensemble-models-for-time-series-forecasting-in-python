@@ -25,9 +25,6 @@ logging.basicConfig(
 warnings.filterwarnings('ignore')
 
 # Configuration
-plt.rcParams['axes.spines.top'] = False
-plt.rcParams['axes.spines.right'] = False
-plt.rcParams['figure.facecolor'] = 'white'
 
 # Generate synthetic time series
 np.random.seed(42)
@@ -143,9 +140,6 @@ plt.show()
 
 
 # Configuration
-plt.rcParams['axes.spines.top'] = False
-plt.rcParams['axes.spines.right'] = False
-plt.rcParams['figure.facecolor'] = 'white'
 
 # Load ERCOT data
 df = read_csv('ercot_load_data.csv')
