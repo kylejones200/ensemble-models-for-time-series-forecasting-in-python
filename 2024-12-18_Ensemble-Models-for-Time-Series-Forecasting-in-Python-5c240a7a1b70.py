@@ -12,7 +12,6 @@ import logging
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import warnings
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -22,7 +21,6 @@ logging.basicConfig(
 
 
 
-warnings.filterwarnings('ignore')
 
 # Configuration
 

@@ -9,7 +9,6 @@ from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.metrics import accuracy_score, mean_absolute_error
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.stattools import adfuller
-import warnings
 import itertools
 import logging
 
@@ -18,8 +17,6 @@ import logging
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
-warnings.filterwarnings("ignore", message="Non-invertible starting MA parameters found")
-warnings.filterwarnings("ignore", category=UserWarning)
 
 np.random.seed(42)
 data = pd.Series(np.cumsum(np.random.randn(200)))  # Random walk
