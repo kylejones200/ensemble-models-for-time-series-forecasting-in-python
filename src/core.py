@@ -124,7 +124,7 @@ def plot_time_series(series: pd.Series, output_path: Path, title: str = "Time Se
 def plot_predictions(actual: pd.Series, predicted: np.ndarray, output_path: Path,
                     title: str, metrics: Dict[str, float] = None):
     """Plot predictions vs actual """
-                    if plot:
+    if plot:
         fig, ax = plt.subplots(figsize=(10, 6))
     
         ax.plot(actual.values, label="Actual", color="#4A90A4", linewidth=1.2)
