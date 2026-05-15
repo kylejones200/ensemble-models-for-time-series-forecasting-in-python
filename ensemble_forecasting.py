@@ -11,6 +11,7 @@ from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.stattools import adfuller
 import itertools
 import logging
+np.random.seed(42)
 
 # Suppress ARIMA warnings
 
@@ -18,7 +19,6 @@ import logging
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
 
-np.random.seed(42)
 data = pd.Series(np.cumsum(np.random.randn(200)))  # Random walk
 
 df = pd.DataFrame({

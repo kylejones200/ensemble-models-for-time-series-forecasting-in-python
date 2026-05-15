@@ -12,6 +12,7 @@ import logging
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+np.random.seed(42)
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -25,7 +26,6 @@ logging.basicConfig(
 # Configuration
 
 # Generate synthetic time series
-np.random.seed(42)
 data = pd.Series(np.cumsum(np.random.randn(200)))
 
 # Create lagged features (no current value to avoid leakage)
