@@ -143,39 +143,43 @@ def plot_predictions(
     metrics: Dict[str, float] = None,
 ):
     """Plot predictions vs actual"""
-    if plot:
-        fig, ax = plt.subplots(figsize=(10, 6))
+    if not plot:
+        return
 
-        ax.plot(actual.values, label="Actual", color="#4A90A4", linewidth=1.2)
-        ax.plot(predicted, label="Predicted", color="#D4A574", linewidth=1.2)
+    fig, ax = plt.subplots(figsize=(10, 6))
 
-        title_text = title
-        if metrics:
-            if "mae" in metrics:
-                title_text += f": MAE = {metrics['mae']:.2f}"
-            if "accuracy" in metrics:
-                title_text += f", Accuracy = {metrics['accuracy']:.2%}"
+    ax.plot(actual.values, label="Actual", color="#4A90A4", linewidth=1.2)
+    ax.plot(predicted, label="Predicted", color="#D4A574", linewidth=1.2)
 
-        ax.set_xlabel("Time")
-        ax.set_ylabel("Value")
-        ax.legend(loc="best")
+    title_text = title
+    if metrics:
+        if "mae" in metrics:
+            title_text += f": MAE = {metrics['mae']:.2f}"
+        if "accuracy" in metrics:
+            title_text += f", Accuracy = {metrics['accuracy']:.2%}"
 
-        plt.savefig(output_path, dpi=100, bbox_inches="tight")
-        plt.close()
+    ax.set_xlabel("Time")
+    ax.set_ylabel("Value")
+    ax.legend(loc="best")
+
+    plt.savefig(output_path, dpi=100, bbox_inches="tight")
+    plt.close()
 
 
 def plot_residuals(
     residuals: np.ndarray, output_path: Path, title: str, plot: bool = False
 ):
     """Plot residuals"""
-    if plot:
-        fig, ax = plt.subplots(figsize=(10, 6))
+    if not plot:
+        return
 
-        ax.plot(residuals, color="#8B6F9E", linewidth=1.2)
-        ax.axhline(0, color="#D4A574", linestyle="--", linewidth=1)
+    fig, ax = plt.subplots(figsize=(10, 6))
 
-        ax.set_xlabel("Time")
-        ax.set_ylabel("Residual")
+    ax.plot(residuals, color="#8B6F9E", linewidth=1.2)
+    ax.axhline(0, color="#D4A574", linestyle="--", linewidth=1)
 
-        plt.savefig(output_path, dpi=100, bbox_inches="tight")
-        plt.close()
+    ax.set_xlabel("Time")
+    ax.set_ylabel("Residual")
+
+    plt.savefig(output_path, dpi=100, bbox_inches="tight")
+    plt.close()

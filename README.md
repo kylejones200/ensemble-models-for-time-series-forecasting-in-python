@@ -34,3 +34,11 @@ Edit `config.yaml` to customize:
 - By default, the script generates synthetic random walk data. To use your own data, modify `generate_synthetic_data()` in `src/core.py` or add a data loading function.
 - The ensemble approach uses a two-stage model: classification for direction, then regression with direction as a feature.
 - ARIMA grid search can be slow for large parameter spaces. Adjust `arima_max_order` in config.yaml.
+
+## Disclaimer
+
+Educational/demo code only. Not financial, safety, or engineering advice. Use at your own risk. Verify results independently before any production or operational use.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
