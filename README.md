@@ -2,6 +2,14 @@
 
 This project demonstrates ensemble forecasting using classification and regression techniques, including Random Forest models and ARIMA.
 
+## Business context
+
+In time series forecasting, relying on a single modeling approach may not fully capture the complexities of real-world data. By combining...
+
+In time series forecasting, relying on a single modeling approach may not fully capture the complexities of real-world data. By combining classification and regression techniques into ensemble models, we can achieve greater forecasting accuracy and versatility.
+
+<figcaption>Photo by <a class="markup--anchor markup--figure-anchor" rel="photo-creator noopener" target="_blank">Steve Harvey</a> on <a class="markup--anchor markup--figure-anchor"
+
 ## Article
 
 Medium article: [Ensemble Models for Time Series Forecasting](https://medium.com/@kylejones_47003/using-classification-and-regression-techniques-in-ensemble-models-for-time-series-forecasting-in-5c240a7a1b70)
