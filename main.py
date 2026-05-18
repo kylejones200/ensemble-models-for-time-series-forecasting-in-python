@@ -28,7 +28,7 @@ logging.basicConfig(
 )
 
 
-def load_config(config_path: Path = None) -> dict:
+def load_config(config_path: Path | None = None) -> dict:
     """Load configuration from YAML file."""
     if config_path is None:
         config_path = Path(__file__).parent / "config.yaml"
@@ -46,7 +46,6 @@ def main():
         "--output-dir", type=Path, default=None, help="Output directory for plots"
     )
     args = parser.parse_args()
-
     config = load_config(args.config)
     output_dir = (
         Path(args.output_dir)
@@ -54,14 +53,11 @@ def main():
         else Path(config["output"]["figures_dir"])
     )
     output_dir.mkdir(exist_ok=True)
-
     data = generate_synthetic_data(config["data"]["n_samples"], config["data"]["seed"])
     df = create_features(data)
-
     X = df[["value", "lag_1", "lag_2", "rate_of_change"]]
     y_class = df["direction"]
     y_reg = df["next_value"]
-
     X_train, X_test, y_class_train, y_class_test, y_reg_train, y_reg_test = split_data(
         X,
         y_class,
@@ -69,11 +65,9 @@ def main():
         test_size=config["model"]["test_size"],
         random_state=config["model"]["random_state"],
     )
-
     plot_time_series(
         df["value"], output_dir / "original_time_series.png", "Original Time Series"
     )
-
     if config["analysis"]["run_classification"]:
         clf = fit_classifier(X_train, y_class_train, config["model"]["random_state"])
         y_class_pred = clf.predict(X_test)
@@ -83,12 +77,10 @@ def main():
     if config["analysis"]["run_regression"]:
         X_train_reg = add_direction_feature(X_train, clf)
         X_test_reg = add_direction_feature(X_test, clf)
-
         reg = fit_regressor(X_train_reg, y_reg_train, config["model"]["random_state"])
         y_reg_pred = reg.predict(X_test_reg)
         mae_rf = mean_absolute_error(y_reg_test, y_reg_pred)
         logging.info(f"Regression MAE (RF): {mae_rf:.2f}")
-
         plot_predictions(
             y_reg_test,
             y_reg_pred,
@@ -96,7 +88,6 @@ def main():
             "Random Forest Predictions",
             {"mae": mae_rf},
         )
-
         residuals_rf = y_reg_test.values - y_reg_pred
         plot_residuals(
             residuals_rf, output_dir / "rf_residuals.png", "Random Forest Residuals"
@@ -107,11 +98,9 @@ def main():
         stationarity = test_stationarity(y_reg_train_series)
         logging.info(f"ADF Statistic: {stationarity['adf_statistic']:.4f}")
         logging.info(f"p-value: {stationarity['p_value']:.4f}")
-
         best_arima = find_best_arima(
             y_reg_train_series, config["model"]["arima_max_order"]
         )
-
         if best_arima:
             logging.info(f"Best ARIMA model: ARIMA{best_arima['order']}")
             y_pred_arima = forecast_arima(
@@ -119,7 +108,6 @@ def main():
             )
             mae_arima = mean_absolute_error(y_reg_test, y_pred_arima)
             logging.info(f"Regression MAE (ARIMA): {mae_arima:.2f}")
-
             plot_predictions(
                 y_reg_test,
                 y_pred_arima,
@@ -127,7 +115,6 @@ def main():
                 f"ARIMA{best_arima['order']} Predictions",
                 {"mae": mae_arima},
             )
-
             residuals_arima = y_reg_test.values - y_pred_arima
             plot_residuals(
                 residuals_arima,

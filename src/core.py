@@ -1,7 +1,6 @@
 """Core functions for ensemble time series forecasting."""
 
 import itertools
-import logging
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
@@ -9,13 +8,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
-from sklearn.metrics import accuracy_score, mean_absolute_error
 from sklearn.model_selection import train_test_split
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.stattools import adfuller
-
-# Configure logging
-logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 
 def generate_synthetic_data(n_samples: int = 200, seed: int = 42) -> pd.Series:
@@ -34,7 +29,6 @@ def create_features(data: pd.Series) -> pd.DataFrame:
             "rate_of_change": data.diff(),
         }
     ).dropna()
-
     df["direction"] = (df["value"].shift(-1) > df["value"]).astype(int)
     df["next_value"] = df["value"].shift(-1)
     return df.dropna()
@@ -92,11 +86,9 @@ def find_best_arima(series: pd.Series, max_order: int = 3) -> Optional[Dict[str,
     """Find best ARIMA model using grid search."""
     p = d = q = range(0, max_order)
     pdq = list(itertools.product(p, d, q))
-
     best_aic = np.inf
     best_model = None
     best_pdq = None
-
     for param in pdq:
         try:
             model = ARIMA(series, order=param)
@@ -126,11 +118,9 @@ def plot_time_series(
     """Plot time series"""
     if plot:
         fig, ax = plt.subplots(figsize=(10, 6))
-
         ax.plot(series.index, series.values, color="#4A90A4", linewidth=1.2)
         ax.set_xlabel("Time")
         ax.set_ylabel("Value")
-
         plt.savefig(output_path, dpi=100, bbox_inches="tight")
         plt.close()
 
@@ -140,17 +130,16 @@ def plot_predictions(
     predicted: np.ndarray,
     output_path: Path,
     title: str,
-    metrics: Dict[str, float] = None,
+    metrics: Dict[str, float] | None = None,
+    plot: bool = False,
 ):
     """Plot predictions vs actual"""
     if not plot:
         return
 
     fig, ax = plt.subplots(figsize=(10, 6))
-
     ax.plot(actual.values, label="Actual", color="#4A90A4", linewidth=1.2)
     ax.plot(predicted, label="Predicted", color="#D4A574", linewidth=1.2)
-
     title_text = title
     if metrics:
         if "mae" in metrics:
@@ -161,7 +150,6 @@ def plot_predictions(
     ax.set_xlabel("Time")
     ax.set_ylabel("Value")
     ax.legend(loc="best")
-
     plt.savefig(output_path, dpi=100, bbox_inches="tight")
     plt.close()
 
@@ -174,12 +162,9 @@ def plot_residuals(
         return
 
     fig, ax = plt.subplots(figsize=(10, 6))
-
     ax.plot(residuals, color="#8B6F9E", linewidth=1.2)
     ax.axhline(0, color="#D4A574", linestyle="--", linewidth=1)
-
     ax.set_xlabel("Time")
     ax.set_ylabel("Residual")
-
     plt.savefig(output_path, dpi=100, bbox_inches="tight")
     plt.close()
