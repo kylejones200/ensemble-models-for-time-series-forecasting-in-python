@@ -8,12 +8,10 @@ dependencies = [
     "numpy>=2.4.4",
     "pandas>=3.0.3",
     "pytest>=9.0.3",
-    "pyyaml>=6.0.3",
     "scikit-learn>=1.8.0",
     "statsmodels>=0.14.6",
     "duckdb>=2.0.1",
     "polars>=2.2.0",
-    "signalplot>=0.1.3",
 ]
 
 [tool.pytest.ini_options]
