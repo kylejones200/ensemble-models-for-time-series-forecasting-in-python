@@ -19,9 +19,7 @@ joblib==1.5.3
 kiwisolver==1.5.0
     # via matplotlib
 matplotlib==3.10.9
-    # via
-    #   ensemble-models-for-time-series-forecastin
-    #   signalplot
+    # via ensemble-models-for-time-series-forecastin
 numpy==2.4.4
     # via
     #   contourpy
@@ -65,16 +63,12 @@ python-dateutil==2.9.0.post0
     # via
     #   matplotlib
     #   pandas
-pyyaml==6.0.3
-    # via ensemble-models-for-time-series-forecastin
 scikit-learn==1.8.0
     # via ensemble-models-for-time-series-forecastin
 scipy==1.17.1
     # via
     #   scikit-learn
     #   statsmodels
-signalplot==0.1.3
-    # via ensemble-models-for-time-series-forecastin
 six==1.17.0
     # via python-dateutil
 statsmodels==0.14.6

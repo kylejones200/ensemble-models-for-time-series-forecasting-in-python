@@ -14,34 +14,26 @@ In time series forecasting, relying on a single modeling approach may not fully 
 
 Medium article: [Ensemble Models for Time Series Forecasting](https://medium.com/@kylejones_47003/using-classification-and-regression-techniques-in-ensemble-models-for-time-series-forecasting-in-5c240a7a1b70)
 
-## Project Structure
+## How to run
 
-```
-.
-├── README.md           # This file
-├── main.py            # Main entry point
-├── config.yaml        # Configuration file
-├── requirements.txt   # Python dependencies
-├── src/               # Core functions
-│   ├── core.py        # Forecasting functions
-│   └── plotting.py    # Tufte-style plotting utilities
-├── tests/             # Unit tests
-├── data/              # Data files (if needed)
-└── images/            # Generated plots and figures
+```bash
+uv sync
+uv run python ensemble_forecasting.py
 ```
 
-## Configuration
+| File | What it shows |
+|---|---|
+| `ensemble_forecasting.py` | Two-stage ensemble on a seeded synthetic random walk: a random-forest classifier predicts direction, a random-forest regressor uses it as a feature, plus an ARIMA baseline; uses the helpers in `src/core.py` and writes PNGs to the working directory |
+| `polars_duckdb/core.py` | The same lag and direction features built with DuckDB window functions over Polars |
+| `2024-12-18_…-5c240a7a1b70.py` | Code from the article as published |
 
-Edit `config.yaml` to customize:
-- Data generation parameters
-- Model parameters (test size, random state, ARIMA max order)
-- Which analyses to run
+Plots use the shared matplotlib style in `article.mplstyle`.
 
 ## Caveats
 
-- By default, the script generates synthetic random walk data. To use your own data, modify `generate_synthetic_data()` in `src/core.py` or add a data loading function.
+- `ensemble_forecasting.py` generates synthetic random walk data. To use your own data, replace `generate_synthetic_data()` in `src/core.py` with a data loading function.
 - The ensemble approach uses a two-stage model: classification for direction, then regression with direction as a feature.
-- ARIMA grid search can be slow for large parameter spaces. Adjust `arima_max_order` in config.yaml.
+- ARIMA grid search can be slow for large parameter spaces. Adjust `max_order` in `find_best_arima()`.
 
 ## Disclaimer
 

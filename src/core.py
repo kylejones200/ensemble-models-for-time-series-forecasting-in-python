@@ -10,6 +10,8 @@ from sklearn.model_selection import train_test_split
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.stattools import adfuller
 
+plt.style.use(Path(__file__).resolve().parent.parent / "article.mplstyle")
+
 def generate_synthetic_data(n_samples: int=200, seed: int=42) -> pd.Series:
     """Generate synthetic random walk time series."""
     np.random.seed(seed)

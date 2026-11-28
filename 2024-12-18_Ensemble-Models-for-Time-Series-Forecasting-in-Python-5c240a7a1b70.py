@@ -9,6 +9,9 @@ from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.metrics import accuracy_score, mean_absolute_error
 from sklearn.model_selection import cross_val_predict
 from statsmodels.tsa.arima.model import ARIMA
+from pathlib import Path
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def load_ercot_data(logger) -> None:
