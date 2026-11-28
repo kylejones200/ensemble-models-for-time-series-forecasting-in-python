@@ -16,7 +16,7 @@ def load_ercot_data(logger) -> None:
     df["date"] = pd.to_datetime(df["date"])
     df["values"] = pd.to_numeric(df["values"], errors="coerce")
     df = df.sort_values("date").dropna()
-    df = df.set_index("date").resample("H").mean().reset_index()
+    df = df.set_index("date").resample("h").mean().reset_index()
     hold_out_hours = 24
     len(df) - hold_out_hours
     df["lag_1"] = df["values"].shift(1)
